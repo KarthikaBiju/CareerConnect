@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Create account | CareerConnect{% endblock %}
+{% block content %}
+<section class="auth-section"><div class="auth-card"><div class="eyebrow">GET STARTED</div><h1>Create your account.</h1><p class="muted">Choose how you'd like to use CareerConnect.</p>
+<form method="post" class="auth-form">
+<label>Full name<input class="form-control" name="name" required maxlength="100" placeholder="Your name"></label>
+<label>Email address<input class="form-control" type="email" name="email" required placeholder="you@example.com"></label>
+<label>Password<input class="form-control" type="password" name="password" required minlength="8" placeholder="At least 8 characters"></label>
+<label>I am joining as<select class="form-select" name="role"><option value="student">Student / Job seeker</option><option value="employer">Company / Employer</option></select></label>
+<button class="btn btn-primary w-100 btn-lg" type="submit">Create account <span>→</span></button>
+</form><p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Log in</a></p></div></section>
+{% endblock %}

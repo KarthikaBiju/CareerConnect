@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Explore opportunities | CareerConnect{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><div class="eyebrow">FIND YOUR NEXT OPPORTUNITY</div><h1>Opportunities with <em>potential.</em></h1><p>Search roles that fit your interests, skills and ambitions.</p>
+<form class="filters" method="get"><input class="form-control" name="q" value="{{ search }}" placeholder="Search title, company or skill"><input class="form-control" name="location" value="{{ location }}" placeholder="Location"><select class="form-select" name="type"><option value="">All types</option><option value="Internship" {% if job_type == 'Internship' %}selected{% endif %}>Internship</option><option value="Full-time" {% if job_type == 'Full-time' %}selected{% endif %}>Full-time</option><option value="Part-time" {% if job_type == 'Part-time' %}selected{% endif %}>Part-time</option></select><button class="btn btn-primary">Search</button></form>
+</div></section>
+<section class="section-space"><div class="container"><div class="results-heading"><h2>{{ jobs|length }} opportunity{% if jobs|length != 1 %}ies{% endif %} found</h2><span>Explore and find your fit</span></div>
+<div class="row g-3">{% for job in jobs %}<div class="col-md-6"><a class="job-card horizontal-job" href="{{ url_for('job_detail', job_id=job.id) }}"><div class="company-avatar">{{ job.company_name[:1]|upper }}</div><div class="job-card-body"><div class="job-type">{{ job.job_type }}</div><h3>{{ job.title }}</h3><p>{{ job.company_name }} · {{ job.location }}</p><div class="skill-line">{{ job.skills_required }}</div><span class="job-card-link">View details →</span></div></a></div>{% else %}<div class="col-12"><div class="empty-state"><h3>No matching opportunities yet</h3><p>Try a different keyword or clear your filters.</p><a href="{{ url_for('jobs') }}">Clear filters</a></div></div>{% endfor %}</div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}CareerConnect | Find work that moves you forward{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+      <h1>Find the work that moves <em>you forward.</em></h1>
+      <p class="hero-lead">Discover internships and jobs, meet companies that value your potential, and take your next step with confidence.</p>
+      <form class="hero-search" action="{{ url_for('jobs') }}" method="get">
+        <label class="search-field"><span>⌕</span><input name="q" placeholder="Role, skill or company" aria-label="Search roles, skills or companies"></label>
+        <button class="btn btn-primary" type="submit">Find opportunities <span>→</span></button>
+      </form>
+      <div class="hero-proof"><span class="proof-avatars">● ● ●</span><span>One place to explore your possibilities</span></div>
+    </div>
+    <div class="hero-art" aria-label="Career growth illustration">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="art-card card-main"><div class="art-card-top"><span class="art-icon">↗</span><span class="live-pill">YOUR NEXT MOVE</span></div><div class="art-number">01</div><h3>Make your<br>potential count.</h3><div class="art-line"></div><div class="art-bottom"><span>Discover. Apply. Grow.</span><span>✦</span></div></div>
+      <div class="floating-note note-top"><span class="note-symbol">✦</span><div><b>Skills first</b><small>Find your match</small></div></div>
+      <div class="floating-note note-bottom"><span class="note-symbol note-blue">✓</span><div><b>Keep moving</b><small>Track your applications</small></div></div>
+    </div>
+  </div>
+</section>
+<section class="stats-strip"><div class="container stats-inner"><div><b>Explore</b><span>Internships & jobs</span></div><div><b>Connect</b><span>With growing teams</span></div><div><b>Grow</b><span>One opportunity at a time</span></div></div></section>
+<section class="section-space"><div class="container">
+  <div class="section-heading"><div><div class="eyebrow">BUILT FOR YOUR NEXT STEP</div><h2>A smarter way to move forward.</h2></div><p>Everything you need to turn your skills and ambition into meaningful opportunities.</p></div>
+  <div class="row g-4">
+    <div class="col-md-4"><article class="feature-card"><div class="feature-icon icon-lilac">⌕</div><h3>Explore opportunities</h3><p>Search internships and full-time roles by title, skill, company or location.</p><a href="{{ url_for('jobs') }}">Browse opportunities <span>→</span></a></article></div>
+    <div class="col-md-4"><article class="feature-card"><div class="feature-icon icon-mint">✦</div><h3>Discover your match</h3><p>Get content-based recommendations using the skills in your student profile.</p><a href="{{ url_for('register') }}">Build your profile <span>→</span></a></article></div>
+    <div class="col-md-4"><article class="feature-card"><div class="feature-icon icon-peach">↗</div><h3>Track your progress</h3><p>Apply to opportunities and follow each application from your dashboard.</p><a href="{{ url_for('register') }}">Get started <span>→</span></a></article></div>
+  </div>
+</div></section>
+<section class="section-space jobs-preview"><div class="container">
+  <div class="section-heading"><div><div class="eyebrow">FRESH OPPORTUNITIES</div><h2>A few places to begin.</h2></div><a class="text-link" href="{{ url_for('jobs') }}">View all opportunities →</a></div>
+  <div class="row g-3">{% for job in latest_jobs %}<div class="col-lg-4"><a class="job-card" href="{{ url_for('job_detail', job_id=job.id) }}"><div class="company-avatar">{{ job.company_name[:1]|upper }}</div><div class="job-card-body"><div class="job-type">{{ job.job_type }}</div><h3>{{ job.title }}</h3><p>{{ job.company_name }} · {{ job.location }}</p><span class="job-card-link">View opportunity →</span></div></a></div>{% else %}<div class="col-12"><div class="empty-state">New opportunities will appear here soon.</div></div>{% endfor %}</div>
+</div></section>
+<section class="closing-cta"><div class="container closing-inner"><div><div class="eyebrow">YOUR FUTURE ISN'T ON HOLD</div><h2>Take the first step today.</h2><p>Create your free profile and start exploring what's possible.</p></div><a class="btn btn-light btn-lg" href="{{ url_for('register') }}">Join CareerConnect <span>→</span></a></div></section>
+{% endblock %}

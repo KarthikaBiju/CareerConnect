@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} | CareerConnect{% endblock %}
+{% block content %}
+<section class="section-space"><div class="container detail-wrap"><a class="back-link" href="{{ url_for('jobs') }}">← Back to opportunities</a><article class="detail-card"><div class="company-avatar large-avatar">{{ job.company_name[:1]|upper }}</div><div class="job-type">{{ job.job_type }}</div><h1>{{ job.title }}</h1><p class="detail-company">{{ job.company_name }} · {{ job.location }}</p><div class="detail-divider"></div><h2>About this opportunity</h2><p class="detail-description">{{ job.description }}</p><h2>Skills and tools</h2><div class="skill-tags">{% for skill in job.skills_required.split(',') if skill.strip() %}<span>{{ skill.strip() }}</span>{% endfor %}</div>
+{% if current_user.is_authenticated and current_user.role == 'student' %}{% if applied %}<button class="btn btn-success" disabled>✓ Application submitted</button>{% else %}<form method="post" action="{{ url_for('apply', job_id=job.id) }}"><button class="btn btn-primary btn-lg">Apply for this opportunity →</button></form>{% endif %}{% elif not current_user.is_authenticated %}<a class="btn btn-primary btn-lg" href="{{ url_for('login') }}">Log in to apply →</a>{% else %}<p class="muted">Employer accounts cannot apply to opportunities.</p>{% endif %}
+</article></div></section>
+{% endblock %}
